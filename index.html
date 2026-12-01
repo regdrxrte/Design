@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>luna.sweet: брендинг и сайты на заказ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--fg:#f5f5f5;--mute:#8a8a8a;--line:#2a2a2a;--d:'Unbounded','Arial Black',Arial,sans-serif;--b:'Manrope',Arial,sans-serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 var(--b);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+nav a{text-decoration:none;font-size:15px}
+nav .links{display:flex;gap:28px}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.logo{font:600 clamp(13px,3.6vw,17px) var(--d);letter-spacing:.14em;white-space:nowrap}
+/* hero */
+.hero{min-height:78vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0 60px}
+h1{font:200 clamp(44px,10.5vw,128px)/1 var(--d);margin:0 0 36px;letter-spacing:-.03em}
+h1 .row{display:block;white-space:nowrap}
+h1 .ch{display:inline-block;font-weight:200;transition:font-weight .12s linear;opacity:0;transform:translateY(40px);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.lead{max-width:520px;color:var(--mute);margin:0 0 36px;font-size:19px}
+.btn{display:inline-block;padding:16px 30px;border:1px solid var(--fg);border-radius:100px;text-decoration:none;font-weight:700;position:relative;overflow:hidden;isolation:isolate;transition:color .35s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--fg);transform:translateY(101%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:-1;border-radius:100px}
+.btn:hover{color:#000}
+.btn:hover::before{transform:none}
+/* marquee */
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;white-space:nowrap}
+.marq div{display:inline-flex;gap:48px;padding-right:48px;animation:m 26s linear infinite;font:300 clamp(22px,4vw,40px) var(--d)}
+.marq span:nth-child(even){-webkit-text-stroke:1px var(--fg);color:transparent}
+@keyframes m{to{transform:translateX(-50%)}}
+section{padding:110px 0 0}
+h2{font:300 clamp(30px,5vw,56px)/1.1 var(--d);margin:0 0 48px;letter-spacing:-.02em}
+/* prices */
+.price{border-top:1px solid var(--line)}
+.row-p{border-bottom:1px solid var(--line)}
+.row-p button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:1fr auto 28px;gap:20px;align-items:center;padding:28px 12px;cursor:pointer;transition:background .3s,color .3s}
+.row-p button:hover,.row-p button[aria-expanded=true]{background:var(--fg);color:#000}
+.row-p button:focus-visible{outline:2px solid var(--fg);outline-offset:-2px}
+.row-p .t{font:400 clamp(20px,3vw,30px) var(--d)}
+.row-p .c{font:500 clamp(16px,2.2vw,22px) var(--d);white-space:nowrap}
+.row-p .pl{position:relative;width:20px;height:20px}
+.row-p .pl::before,.row-p .pl::after{content:"";position:absolute;left:0;top:9px;width:20px;height:2px;background:currentColor;transition:transform .35s}
+.row-p .pl::after{transform:rotate(90deg)}
+.row-p button[aria-expanded=true] .pl::after{transform:rotate(0)}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
+.more.open{grid-template-rows:1fr}
+.more>div{overflow:hidden}
+.more ul{margin:0;padding:24px 12px 32px 32px;color:var(--mute);max-width:640px}
+.more li{margin:4px 0}
+.note{color:var(--mute);margin-top:24px;font-size:15px}
+/* works */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.tile{aspect-ratio:4/5;border:1px solid var(--line);border-radius:20px;display:flex;flex-direction:column;justify-content:space-between;padding:22px;overflow:hidden;position:relative;transition:background .4s,color .4s,border-color .4s}
+.tile:hover{background:var(--fg);color:#000;border-color:var(--fg)}
+.tile .art{flex:1;display:flex;align-items:center;justify-content:center}
+.tile .art i{display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.tile:hover .art i{transform:rotate(90deg) scale(1.15)}
+.s1{width:110px;height:110px;border-radius:50%;border:2px solid currentColor}
+.s2{width:110px;height:110px;background:currentColor}
+.s3{width:0;height:0;border-left:60px solid transparent;border-right:60px solid transparent;border-bottom:104px solid currentColor}
+.s4{width:130px;height:60px;border-radius:60px;border:2px solid currentColor}
+.tile b{font:400 16px var(--d)}
+.tile small{display:block;color:var(--mute);font-size:14px}
+.tile:hover small{color:#444}
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.about p{margin:0 0 18px;color:var(--mute);font-size:19px}
+.about p:first-child{color:var(--fg)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;padding:16px 0 16px 56px;border-top:1px solid var(--line);position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:14px;font:300 22px var(--d)}
+@media(max-width:760px){.about{grid-template-columns:1fr}nav .links{gap:18px}section{padding-top:80px}}
+/* contact */
+.contact{padding:110px 0 60px;text-align:center}
+.big{display:inline-block;font:200 clamp(32px,8vw,100px)/1.1 var(--d);text-decoration:none;letter-spacing:-.03em;background:linear-gradient(var(--fg),var(--fg)) 0 100%/0 2px no-repeat;transition:background-size .6s cubic-bezier(.2,.8,.2,1),font-weight .4s;word-break:break-all}
+.big:hover{background-size:100% 2px;font-weight:600}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.grain{position:fixed;inset:-50%;z-index:-1;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr .9s steps(6) infinite}
+@keyframes gr{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-5%,-2%)}80%{transform:translate(4%,4%)}100%{transform:translate(0,0)}}
+.vig{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.75) 100%)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}h1 .ch{opacity:1;transform:none}.marq div{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div><div class="vig" aria-hidden="true"></div>
+<div class="wrap">
+  <nav>
+    <span class="logo">luna.sweet</span>
+    <div class="links"><a href="#price">Цены</a><a href="#works">Работы</a><a href="#contact">Связь</a></div>
+  </nav>
+
+  <header class="hero">
+    <h1 id="h1" aria-label="Бренд и сайт, которые запомнят"><span class="row">Бренд</span><span class="row">и сайт,</span><span class="row">которые</span><span class="row">запомнят</span></h1>
+    <p class="lead">Делаю логотипы, фирменный стиль и сайты под ваш проект. Работаю лично, быстро и по честной студенческой цене.</p>
+    <div><a class="btn" href="#contact">Обсудить проект</a></div>
+  </header>
+</div>
+
+<div class="marq" aria-hidden="true"><div>
+  <span>Логотип</span><span>Брендинг</span><span>Сайт</span><span>Айдентика</span><span>Упаковка</span><span>Соцсети</span>
+  <span>Логотип</span><span>Брендинг</span><span>Сайт</span><span>Айдентика</span><span>Упаковка</span><span>Соцсети</span>
+</div></div>
+
+<main class="wrap">
+  <section id="price">
+    <h2>Услуги и цены</h2>
+    <div class="price">
+      <div class="row-p"><button aria-expanded="false" aria-controls="m1"><span class="t">Логотип</span><span class="c">от 3 000 ₽</span><span class="pl"></span></button>
+        <div class="more" id="m1"><div><ul><li>2 концепции на выбор</li><li>3 круга правок</li><li>Файлы для печати и интернета</li><li>Срок: 3–5 дней</li></ul></div></div></div>
+      <div class="row-p"><button aria-expanded="false" aria-controls="m2"><span class="t">Брендинг под ключ</span><span class="c">от 8 000 ₽</span><span class="pl"></span></button>
+        <div class="more" id="m2"><div><ul><li>Логотип, палитра и шрифты</li><li>Мини-брендбук с правилами использования</li><li>Шаблоны для соцсетей</li><li>Срок: 7–10 дней</li></ul></div></div></div>
+      <div class="row-p"><button aria-expanded="false" aria-controls="m3"><span class="t">Сайт-визитка</span><span class="c">от 7 000 ₽</span><span class="pl"></span></button>
+        <div class="more" id="m3"><div><ul><li>Одна страница с уникальным дизайном</li><li>Адаптив под телефон и компьютер</li><li>Анимации и форма связи</li><li>Срок: 5–7 дней</li></ul></div></div></div>
+      <div class="row-p"><button aria-expanded="false" aria-controls="m4"><span class="t">Многостраничный сайт</span><span class="c">от 15 000 ₽</span><span class="pl"></span></button>
+        <div class="more" id="m4"><div><ul><li>До 5 страниц</li><li>Индивидуальный дизайн без шаблонов</li><li>Подключение домена и запуск</li><li>Срок: 2–3 недели</li></ul></div></div></div>
+    </div>
+    <p class="note">Точная цена зависит от задачи. Напишите, и я назову стоимость в течение дня.</p>
+  </section>
+
+  <section id="works">
+    <h2>Работы</h2>
+    <div class="grid">
+      <div class="tile"><div class="art"><i class="s1"></i></div><div><b>Кофейня «Зерно»</b><small>Логотип и айдентика</small></div></div>
+      <div class="tile"><div class="art"><i class="s2"></i></div><div><b>Студия йоги</b><small>Брендинг</small></div></div>
+      <div class="tile"><div class="art"><i class="s3"></i></div><div><b>Фотограф Анна К.</b><small>Сайт-визитка</small></div></div>
+      <div class="tile"><div class="art"><i class="s4"></i></div><div><b>Цветочный магазин</b><small>Сайт и фирменный стиль</small></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="about">
+      <div>
+        <h2>Привет, я студентка-дизайнер</h2>
+        <p>Я основательница luna.sweet. Учусь на третьем курсе и беру заказы, чтобы набивать портфолио и помогать небольшим проектам выглядеть дорого.</p>
+        <p>Цены ниже рынка, потому что я только начинаю. Качество и сроки при этом на моей стороне.</p>
+      </div>
+      <ol class="steps">
+        <li>Вы пишете мне и рассказываете о проекте</li>
+        <li>Мы согласуем задачу, цену и сроки</li>
+        <li>Я показываю первый результат</li>
+        <li>Вносим правки и сдаю готовые файлы</li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="contact" id="contact">
+    <h2>Давайте сделаем это</h2>
+    <a class="big" href="https://instagram.com/luna.sweet" target="_blank" rel="noopener">@luna.sweet</a>
+    <p class="note">Напишите в Instagram: расскажите, что нужно, и я отвечу в течение дня.</p>
+  </div>
+  <footer><span>© 2026 luna.sweet</span><span>Дизайн брендинга и сайтов на заказ</span></footer>
+</main>
+
+<script>
+(function(){
+  var cv=document.getElementById('bg'),cx=cv.getContext('2d'),W,H,P=[],O=[],dpr=Math.min(window.devicePixelRatio||1,2);
+  var m={x:-999,y:-999,gx:-999,gy:-999,on:false};
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){
+    W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.min(90,Math.round(W*H/16000));P=[];
+    for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.4+.4});
+    O=[{x:.2,y:.3,s:.55,p:0},{x:.8,y:.6,s:.5,p:2},{x:.5,y:.9,s:.6,p:4}];
+  }
+  size();addEventListener('resize',size);
+  addEventListener('pointermove',function(e){m.x=e.clientX;m.y=e.clientY;if(!m.on){m.gx=m.x;m.gy=m.y}m.on=true});
+  document.addEventListener('pointerleave',function(){m.on=false});
+  function frame(now){
+    var t=now/1000;
+    cx.clearRect(0,0,W,H);
+    O.forEach(function(o){
+      var x=(o.x+Math.sin(t*.12+o.p)*.12)*W,y=(o.y+Math.cos(t*.1+o.p)*.1)*H,r=o.s*Math.max(W,H)*.6;
+      var g=cx.createRadialGradient(x,y,0,x,y,r);
+      g.addColorStop(0,'rgba(255,255,255,.07)');g.addColorStop(1,'rgba(255,255,255,0)');
+      cx.fillStyle=g;cx.fillRect(0,0,W,H);
+    });
+    if(m.on){m.gx+=(m.x-m.gx)*.08;m.gy+=(m.y-m.gy)*.08;
+      var g2=cx.createRadialGradient(m.gx,m.gy,0,m.gx,m.gy,320);
+      g2.addColorStop(0,'rgba(255,255,255,.13)');g2.addColorStop(1,'rgba(255,255,255,0)');
+      cx.fillStyle=g2;cx.fillRect(0,0,W,H);}
+    for(var i=0;i<P.length;i++){
+      var p=P[i];
+      if(!still){p.x+=p.vx;p.y+=p.vy;}
+      if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+      if(m.on){var dx=p.x-m.x,dy=p.y-m.y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<180){var f=(180-d)/180*.6;p.x+=dx/d*f;p.y+=dy/d*f;
+          cx.strokeStyle='rgba(255,255,255,'+((180-d)/180*.5)+')';cx.lineWidth=.6;
+          cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(m.x,m.y);cx.stroke();}}
+      for(var j=i+1;j<P.length;j++){
+        var q=P[j],ex=p.x-q.x,ey=p.y-q.y,e=ex*ex+ey*ey;
+        if(e<14400){cx.strokeStyle='rgba(255,255,255,'+(.16*(1-e/14400))+')';cx.lineWidth=.5;
+          cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke();}
+      }
+      cx.fillStyle='rgba(255,255,255,.75)';cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill();
+    }
+    if(!still)requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+(function(){
+  var h=document.getElementById('h1'),rows=h.querySelectorAll('.row'),chars=[],n=0;
+  rows.forEach(function(r){
+    var t=r.textContent;r.textContent='';
+    t.split('').forEach(function(c){
+      var s=document.createElement('span');s.className='ch';s.textContent=c;s.setAttribute('aria-hidden','true');
+      s.style.animationDelay=(n*45)+'ms';n++;r.appendChild(s);chars.push(s);
+    });
+  });
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mx=null,my=null,t0=performance.now();
+  window.addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY});
+  window.addEventListener('pointerleave',function(){mx=null});
+  function tick(now){
+    var tt=(now-t0)/1000;
+    for(var i=0;i<chars.length;i++){
+      var el=chars[i],w;
+      if(mx!==null){
+        var r=el.getBoundingClientRect(),dx=mx-(r.left+r.width/2),dy=my-(r.top+r.height/2);
+        var d=Math.sqrt(dx*dx+dy*dy);
+        w=200+700*Math.max(0,1-d/260);
+      }else{
+        w=200+350*(0.5+0.5*Math.sin(tt*1.6-i*0.45));
+      }
+      el.style.fontWeight=Math.round(w);
+    }
+    requestAnimationFrame(tick);
+  }
+  if(!reduce)requestAnimationFrame(tick);
+  document.querySelectorAll('.row-p button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var open=b.getAttribute('aria-expanded')==='true';
+      b.setAttribute('aria-expanded',String(!open));
+      document.getElementById(b.getAttribute('aria-controls')).classList.toggle('open',!open);
+    });
+  });
+})();
+</script>
+</body>
+</html>
